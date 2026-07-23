@@ -1,6 +1,6 @@
-package dev.ilkin.ai.mcp_server.repository;
+package dev.ilkin.ai.mcp.server.repository;
 
-import dev.ilkin.ai.mcp_server.domain.Product;
+import dev.ilkin.ai.mcp.server.domain.Product;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;

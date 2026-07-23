@@ -1,5 +1,6 @@
-package dev.ilkin.ai.mcp_server.domain;
+package dev.ilkin.ai.mcp.server.domain;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
@@ -17,10 +18,10 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "payments")
+@Table(name = "refunds")
 @Getter
 @Setter
-public class Payment {
+public class Refund {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -30,14 +31,22 @@ public class Payment {
     @JoinColumn(name = "order_id")
     private CustomerOrder order;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "payment_id")
+    private Payment payment;
+
     private BigDecimal amount;
     private String currency;
-    private String paymentMethod;
-    private String transactionRef;
+    private String reason;
 
     @Enumerated(EnumType.STRING)
-    private Enums.PaymentStatus status;
+    private Enums.RefundType refundType;
 
-    private LocalDateTime chargedAt;
+    @Enumerated(EnumType.STRING)
+    private Enums.RefundStatus status;
+
+    @Column(insertable = false, updatable = false)
+    private LocalDateTime createdAt;
+
 
 }

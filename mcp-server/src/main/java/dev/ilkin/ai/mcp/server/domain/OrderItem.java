@@ -1,4 +1,4 @@
-package dev.ilkin.ai.mcp_server.domain;
+package dev.ilkin.ai.mcp.server.domain;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;

@@ -1,4 +1,4 @@
-package dev.ilkin.ai.mcp_server.dto;
+package dev.ilkin.ai.mcp.server.dto;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;

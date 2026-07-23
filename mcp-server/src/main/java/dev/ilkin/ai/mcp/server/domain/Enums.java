@@ -1,4 +1,4 @@
-package dev.ilkin.ai.mcp_server.domain;
+package dev.ilkin.ai.mcp.server.domain;
 
 /**
  * Domain enumerations mirroring the MySQL ENUM columns. Persisted as STRING so
